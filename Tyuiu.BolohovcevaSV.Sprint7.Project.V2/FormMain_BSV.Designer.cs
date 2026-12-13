@@ -29,22 +29,29 @@
         private void InitializeComponent()
         {
             panelMenu_BSV = new Panel();
+            buttonAbout_BSV = new Button();
             labelAppName_BSV = new Label();
+            buttonReports_BSV = new Button();
             buttonDashboard_BSV = new Button();
+            buttonSuppliers_BSV = new Button();
             buttonOwners_BSV = new Button();
             buttonStores_BSV = new Button();
-            buttonSuppliers_BSV = new Button();
-            buttonReports_BSV = new Button();
-            buttonAbout_BSV = new Button();
             panelMain_BSV = new Panel();
-            panelTop_BSV = new Panel();
-            labelPageTitle_BSV = new Label();
             panelContent_BSV = new Panel();
             tableLayoutDashboard_BSV = new TableLayoutPanel();
+            dataGrid_BSV = new DataGridView();
+            panelTop_BSV = new Panel();
+            labelPageTitle_BSV = new Label();
+            buttonOpen_BSV = new Button();
+            buttonSave_BSV = new Button();
+            openFileDialog_BSV = new OpenFileDialog();
+            saveFileDialog_BSV = new SaveFileDialog();
             panelMenu_BSV.SuspendLayout();
             panelMain_BSV.SuspendLayout();
-            panelTop_BSV.SuspendLayout();
             panelContent_BSV.SuspendLayout();
+            tableLayoutDashboard_BSV.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGrid_BSV).BeginInit();
+            panelTop_BSV.SuspendLayout();
             SuspendLayout();
             // 
             // panelMenu_BSV
@@ -63,6 +70,19 @@
             panelMenu_BSV.Size = new Size(220, 603);
             panelMenu_BSV.TabIndex = 0;
             // 
+            // buttonAbout_BSV
+            // 
+            buttonAbout_BSV.FlatStyle = FlatStyle.Flat;
+            buttonAbout_BSV.ForeColor = Color.White;
+            buttonAbout_BSV.Location = new Point(0, 545);
+            buttonAbout_BSV.Name = "buttonAbout_BSV";
+            buttonAbout_BSV.Size = new Size(220, 50);
+            buttonAbout_BSV.TabIndex = 6;
+            buttonAbout_BSV.Text = "О программе";
+            buttonAbout_BSV.TextAlign = ContentAlignment.MiddleLeft;
+            buttonAbout_BSV.UseVisualStyleBackColor = true;
+            buttonAbout_BSV.Click += buttonAbout_BSV_Click;
+            // 
             // labelAppName_BSV
             // 
             labelAppName_BSV.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold, GraphicsUnit.Point, 204);
@@ -73,55 +93,6 @@
             labelAppName_BSV.TabIndex = 1;
             labelAppName_BSV.Text = "Сеть магазинов";
             labelAppName_BSV.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // buttonDashboard_BSV
-            // 
-            buttonDashboard_BSV.FlatStyle = FlatStyle.Flat;
-            buttonDashboard_BSV.ForeColor = Color.White;
-            buttonDashboard_BSV.Location = new Point(0, 100);
-            buttonDashboard_BSV.Name = "buttonDashboard_BSV";
-            buttonDashboard_BSV.Size = new Size(220, 50);
-            buttonDashboard_BSV.TabIndex = 1;
-            buttonDashboard_BSV.Text = "Главная";
-            buttonDashboard_BSV.TextAlign = ContentAlignment.MiddleLeft;
-            buttonDashboard_BSV.UseVisualStyleBackColor = true;
-            // 
-            // buttonOwners_BSV
-            // 
-            buttonOwners_BSV.FlatStyle = FlatStyle.Flat;
-            buttonOwners_BSV.ForeColor = Color.White;
-            buttonOwners_BSV.Location = new Point(0, 155);
-            buttonOwners_BSV.Name = "buttonOwners_BSV";
-            buttonOwners_BSV.Size = new Size(220, 50);
-            buttonOwners_BSV.TabIndex = 2;
-            buttonOwners_BSV.Text = "Владельцы";
-            buttonOwners_BSV.TextAlign = ContentAlignment.MiddleLeft;
-            buttonOwners_BSV.UseVisualStyleBackColor = true;
-            // 
-            // buttonStores_BSV
-            // 
-            buttonStores_BSV.BackColor = Color.FromArgb(30, 43, 65);
-            buttonStores_BSV.FlatStyle = FlatStyle.Flat;
-            buttonStores_BSV.ForeColor = Color.White;
-            buttonStores_BSV.Location = new Point(0, 210);
-            buttonStores_BSV.Name = "buttonStores_BSV";
-            buttonStores_BSV.Size = new Size(220, 50);
-            buttonStores_BSV.TabIndex = 3;
-            buttonStores_BSV.Text = "Магазины";
-            buttonStores_BSV.TextAlign = ContentAlignment.MiddleLeft;
-            buttonStores_BSV.UseVisualStyleBackColor = false;
-            // 
-            // buttonSuppliers_BSV
-            // 
-            buttonSuppliers_BSV.FlatStyle = FlatStyle.Flat;
-            buttonSuppliers_BSV.ForeColor = Color.White;
-            buttonSuppliers_BSV.Location = new Point(0, 265);
-            buttonSuppliers_BSV.Name = "buttonSuppliers_BSV";
-            buttonSuppliers_BSV.Size = new Size(220, 50);
-            buttonSuppliers_BSV.TabIndex = 4;
-            buttonSuppliers_BSV.Text = "Поставщики";
-            buttonSuppliers_BSV.TextAlign = ContentAlignment.MiddleLeft;
-            buttonSuppliers_BSV.UseVisualStyleBackColor = true;
             // 
             // buttonReports_BSV
             // 
@@ -135,18 +106,57 @@
             buttonReports_BSV.TextAlign = ContentAlignment.MiddleLeft;
             buttonReports_BSV.UseVisualStyleBackColor = true;
             // 
-            // buttonAbout_BSV
+            // buttonDashboard_BSV
             // 
-            buttonAbout_BSV.FlatStyle = FlatStyle.Flat;
-            buttonAbout_BSV.ForeColor = Color.White;
-            buttonAbout_BSV.Location = new Point(0, 545);
-            buttonAbout_BSV.Name = "buttonAbout_BSV";
-            buttonAbout_BSV.Size = new Size(220, 50);
-            buttonAbout_BSV.TabIndex = 6;
-            buttonAbout_BSV.Text = "О программе";
-            buttonAbout_BSV.TextAlign = ContentAlignment.MiddleLeft;
-            buttonAbout_BSV.UseVisualStyleBackColor = true;
-            buttonAbout_BSV.Click += this.buttonAbout_BSV_Click;
+            buttonDashboard_BSV.FlatStyle = FlatStyle.Flat;
+            buttonDashboard_BSV.ForeColor = Color.White;
+            buttonDashboard_BSV.Location = new Point(0, 100);
+            buttonDashboard_BSV.Name = "buttonDashboard_BSV";
+            buttonDashboard_BSV.Size = new Size(220, 50);
+            buttonDashboard_BSV.TabIndex = 1;
+            buttonDashboard_BSV.Text = "Главная";
+            buttonDashboard_BSV.TextAlign = ContentAlignment.MiddleLeft;
+            buttonDashboard_BSV.UseVisualStyleBackColor = true;
+            // 
+            // buttonSuppliers_BSV
+            // 
+            buttonSuppliers_BSV.FlatStyle = FlatStyle.Flat;
+            buttonSuppliers_BSV.ForeColor = Color.White;
+            buttonSuppliers_BSV.Location = new Point(0, 265);
+            buttonSuppliers_BSV.Name = "buttonSuppliers_BSV";
+            buttonSuppliers_BSV.Size = new Size(220, 50);
+            buttonSuppliers_BSV.TabIndex = 4;
+            buttonSuppliers_BSV.Text = "Поставщики";
+            buttonSuppliers_BSV.TextAlign = ContentAlignment.MiddleLeft;
+            buttonSuppliers_BSV.UseVisualStyleBackColor = true;
+            buttonSuppliers_BSV.Click += buttonSuppliers_BSV_Click;
+            // 
+            // buttonOwners_BSV
+            // 
+            buttonOwners_BSV.FlatStyle = FlatStyle.Flat;
+            buttonOwners_BSV.ForeColor = Color.White;
+            buttonOwners_BSV.Location = new Point(0, 155);
+            buttonOwners_BSV.Name = "buttonOwners_BSV";
+            buttonOwners_BSV.Size = new Size(220, 50);
+            buttonOwners_BSV.TabIndex = 2;
+            buttonOwners_BSV.Text = "Владельцы";
+            buttonOwners_BSV.TextAlign = ContentAlignment.MiddleLeft;
+            buttonOwners_BSV.UseVisualStyleBackColor = true;
+            buttonOwners_BSV.Click += buttonOwners_BSV_Click;
+            // 
+            // buttonStores_BSV
+            // 
+            buttonStores_BSV.BackColor = Color.FromArgb(30, 43, 65);
+            buttonStores_BSV.FlatStyle = FlatStyle.Flat;
+            buttonStores_BSV.ForeColor = Color.White;
+            buttonStores_BSV.Location = new Point(0, 210);
+            buttonStores_BSV.Name = "buttonStores_BSV";
+            buttonStores_BSV.Size = new Size(220, 50);
+            buttonStores_BSV.TabIndex = 3;
+            buttonStores_BSV.Text = "Магазины";
+            buttonStores_BSV.TextAlign = ContentAlignment.MiddleLeft;
+            buttonStores_BSV.UseVisualStyleBackColor = false;
+            buttonStores_BSV.Click += buttonStores_BSV_Click;
             // 
             // panelMain_BSV
             // 
@@ -157,25 +167,6 @@
             panelMain_BSV.Name = "panelMain_BSV";
             panelMain_BSV.Size = new Size(762, 603);
             panelMain_BSV.TabIndex = 1;
-            // 
-            // panelTop_BSV
-            // 
-            panelTop_BSV.BackColor = Color.White;
-            panelTop_BSV.Controls.Add(labelPageTitle_BSV);
-            panelTop_BSV.Dock = DockStyle.Top;
-            panelTop_BSV.Location = new Point(0, 0);
-            panelTop_BSV.Name = "panelTop_BSV";
-            panelTop_BSV.Size = new Size(762, 65);
-            panelTop_BSV.TabIndex = 0;
-            // 
-            // labelPageTitle_BSV
-            // 
-            labelPageTitle_BSV.AutoSize = true;
-            labelPageTitle_BSV.Location = new Point(41, 23);
-            labelPageTitle_BSV.Name = "labelPageTitle_BSV";
-            labelPageTitle_BSV.Size = new Size(119, 20);
-            labelPageTitle_BSV.TabIndex = 0;
-            labelPageTitle_BSV.Text = "Главная панель";
             // 
             // panelContent_BSV
             // 
@@ -193,6 +184,7 @@
             tableLayoutDashboard_BSV.ColumnCount = 2;
             tableLayoutDashboard_BSV.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutDashboard_BSV.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutDashboard_BSV.Controls.Add(dataGrid_BSV, 0, 0);
             tableLayoutDashboard_BSV.Dock = DockStyle.Fill;
             tableLayoutDashboard_BSV.Location = new Point(0, 0);
             tableLayoutDashboard_BSV.Name = "tableLayoutDashboard_BSV";
@@ -202,6 +194,64 @@
             tableLayoutDashboard_BSV.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             tableLayoutDashboard_BSV.Size = new Size(762, 538);
             tableLayoutDashboard_BSV.TabIndex = 0;
+            // 
+            // dataGrid_BSV
+            // 
+            dataGrid_BSV.AllowUserToAddRows = false;
+            dataGrid_BSV.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGrid_BSV.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGrid_BSV.Dock = DockStyle.Fill;
+            dataGrid_BSV.Location = new Point(3, 3);
+            dataGrid_BSV.Name = "dataGrid_BSV";
+            dataGrid_BSV.ReadOnly = true;
+            dataGrid_BSV.RowHeadersWidth = 51;
+            dataGrid_BSV.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGrid_BSV.Size = new Size(375, 253);
+            dataGrid_BSV.TabIndex = 0;
+            // 
+            // panelTop_BSV
+            // 
+            panelTop_BSV.BackColor = Color.White;
+            panelTop_BSV.Controls.Add(buttonSave_BSV);
+            panelTop_BSV.Controls.Add(buttonOpen_BSV);
+            panelTop_BSV.Controls.Add(labelPageTitle_BSV);
+            panelTop_BSV.Dock = DockStyle.Top;
+            panelTop_BSV.Location = new Point(0, 0);
+            panelTop_BSV.Name = "panelTop_BSV";
+            panelTop_BSV.Size = new Size(762, 65);
+            panelTop_BSV.TabIndex = 0;
+            // 
+            // labelPageTitle_BSV
+            // 
+            labelPageTitle_BSV.AutoSize = true;
+            labelPageTitle_BSV.Location = new Point(41, 23);
+            labelPageTitle_BSV.Name = "labelPageTitle_BSV";
+            labelPageTitle_BSV.Size = new Size(119, 20);
+            labelPageTitle_BSV.TabIndex = 0;
+            labelPageTitle_BSV.Text = "Главная панель";
+            // 
+            // buttonOpen_BSV
+            // 
+            buttonOpen_BSV.Location = new Point(346, 15);
+            buttonOpen_BSV.Name = "buttonOpen_BSV";
+            buttonOpen_BSV.Size = new Size(120, 29);
+            buttonOpen_BSV.TabIndex = 1;
+            buttonOpen_BSV.Text = "Открыть файл";
+            buttonOpen_BSV.UseVisualStyleBackColor = true;
+            buttonOpen_BSV.Click += this.buttonOpen_BSV_Click;
+            // 
+            // buttonSave_BSV
+            // 
+            buttonSave_BSV.Location = new Point(522, 26);
+            buttonSave_BSV.Name = "buttonSave_BSV";
+            buttonSave_BSV.Size = new Size(120, 29);
+            buttonSave_BSV.TabIndex = 2;
+            buttonSave_BSV.Text = "Сохранить файл";
+            buttonSave_BSV.UseVisualStyleBackColor = true;
+            // 
+            // openFileDialog_BSV
+            // 
+            openFileDialog_BSV.FileName = "openFileDialog1";
             // 
             // FormMain_BSV
             // 
@@ -217,9 +267,11 @@
             Text = "Управление сетью магазинов";
             panelMenu_BSV.ResumeLayout(false);
             panelMain_BSV.ResumeLayout(false);
+            panelContent_BSV.ResumeLayout(false);
+            tableLayoutDashboard_BSV.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGrid_BSV).EndInit();
             panelTop_BSV.ResumeLayout(false);
             panelTop_BSV.PerformLayout();
-            panelContent_BSV.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -238,5 +290,10 @@
         private Label labelPageTitle_BSV;
         private Panel panelContent_BSV;
         private TableLayoutPanel tableLayoutDashboard_BSV;
+        private DataGridView dataGrid_BSV;
+        private Button buttonSave_BSV;
+        private Button buttonOpen_BSV;
+        private OpenFileDialog openFileDialog_BSV;
+        private SaveFileDialog saveFileDialog_BSV;
     }
 }
