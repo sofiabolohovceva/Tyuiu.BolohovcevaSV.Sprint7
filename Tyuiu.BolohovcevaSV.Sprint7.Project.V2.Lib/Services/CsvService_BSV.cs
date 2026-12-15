@@ -9,15 +9,15 @@ namespace Tyuiu.BolohovcevaSV.Sprint7.Project.V2.Lib.Services
         public void SaveOwners(string path, List<Owner_BSV> owners)
         {
             List<string> lines = new List<string>();
-
-            lines.Add("Id;FullName;Phone;Email");
+            lines.Add("Id;FullName;Address;Phone;Capital");
 
             for (int i = 0; i < owners.Count; i++)
             {
                 string line = owners[i].Id + ";" +
                               owners[i].FullName + ";" +
+                              owners[i].Address + ";" +
                               owners[i].Phone + ";" +
-                              owners[i].Email;
+                              owners[i].Capital;
 
                 lines.Add(line);
             }
@@ -38,16 +38,15 @@ namespace Tyuiu.BolohovcevaSV.Sprint7.Project.V2.Lib.Services
                     string[] data = lines[i].Split(';');
 
                     Owner_BSV owner = new Owner_BSV();
-
                     owner.Id = int.Parse(data[0]);
                     owner.FullName = data[1];
-                    owner.Phone = data[2];
-                    owner.Email = data[3];
+                    owner.Address = data[2];
+                    owner.Phone = data[3];
+                    owner.Capital = decimal.Parse(data[4]);
 
                     owners.Add(owner);
                 }
             }
-
             return owners;
         }
 
@@ -103,23 +102,18 @@ namespace Tyuiu.BolohovcevaSV.Sprint7.Project.V2.Lib.Services
         public void SaveSuppliers(string path, List<Supplier_BSV> suppliers)
         {
             List<string> lines = new List<string>();
-
-            lines.Add("Id;Name;ContactPerson;Phone;Email;SuppliedGoods");
+            lines.Add("Id;FullName;Address;Phone;SupplyCost");
 
             for (int i = 0; i < suppliers.Count; i++)
             {
-                string line = suppliers[i].Id + ";" +
-                              suppliers[i].Name + ";" +
-                              suppliers[i].ContactPerson + ";" +
-                              suppliers[i].Phone + ";" +
-                              suppliers[i].Email + ";" +
-                              suppliers[i].SuppliedGoods;
-
-                lines.Add(line);
+                lines.Add(suppliers[i].Id + ";" + suppliers[i].FullName + ";" +
+                          suppliers[i].Address + ";" + suppliers[i].Phone + ";" +
+                          suppliers[i].SupplyCost);
             }
 
             File.WriteAllLines(path, lines);
         }
+
 
         public List<Supplier_BSV> LoadSuppliers(string path)
         {
@@ -134,13 +128,11 @@ namespace Tyuiu.BolohovcevaSV.Sprint7.Project.V2.Lib.Services
                     string[] data = lines[i].Split(';');
 
                     Supplier_BSV supplier = new Supplier_BSV();
-
                     supplier.Id = int.Parse(data[0]);
-                    supplier.Name = data[1];
-                    supplier.ContactPerson = data[2];
+                    supplier.FullName = data[1];
+                    supplier.Address = data[2];
                     supplier.Phone = data[3];
-                    supplier.Email = data[4];
-                    supplier.SuppliedGoods = data[5];
+                    supplier.SupplyCost = decimal.Parse(data[4]);
 
                     suppliers.Add(supplier);
                 }

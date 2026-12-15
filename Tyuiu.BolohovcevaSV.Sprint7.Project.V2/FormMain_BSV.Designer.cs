@@ -31,7 +31,6 @@
             panelMenu_BSV = new Panel();
             buttonAbout_BSV = new Button();
             labelAppName_BSV = new Label();
-            buttonReports_BSV = new Button();
             buttonDashboard_BSV = new Button();
             buttonSuppliers_BSV = new Button();
             buttonOwners_BSV = new Button();
@@ -41,9 +40,10 @@
             tableLayoutDashboard_BSV = new TableLayoutPanel();
             dataGrid_BSV = new DataGridView();
             panelTop_BSV = new Panel();
-            labelPageTitle_BSV = new Label();
-            buttonOpen_BSV = new Button();
+            buttonAdd_BSV = new Button();
             buttonSave_BSV = new Button();
+            buttonOpen_BSV = new Button();
+            labelPageTitle_BSV = new Label();
             openFileDialog_BSV = new OpenFileDialog();
             saveFileDialog_BSV = new SaveFileDialog();
             panelMenu_BSV.SuspendLayout();
@@ -59,7 +59,6 @@
             panelMenu_BSV.BackColor = Color.FromArgb(30, 43, 65);
             panelMenu_BSV.Controls.Add(buttonAbout_BSV);
             panelMenu_BSV.Controls.Add(labelAppName_BSV);
-            panelMenu_BSV.Controls.Add(buttonReports_BSV);
             panelMenu_BSV.Controls.Add(buttonDashboard_BSV);
             panelMenu_BSV.Controls.Add(buttonSuppliers_BSV);
             panelMenu_BSV.Controls.Add(buttonOwners_BSV);
@@ -72,6 +71,7 @@
             // 
             // buttonAbout_BSV
             // 
+            buttonAbout_BSV.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             buttonAbout_BSV.FlatStyle = FlatStyle.Flat;
             buttonAbout_BSV.ForeColor = Color.White;
             buttonAbout_BSV.Location = new Point(0, 545);
@@ -93,18 +93,6 @@
             labelAppName_BSV.TabIndex = 1;
             labelAppName_BSV.Text = "Сеть магазинов";
             labelAppName_BSV.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // buttonReports_BSV
-            // 
-            buttonReports_BSV.FlatStyle = FlatStyle.Flat;
-            buttonReports_BSV.ForeColor = Color.White;
-            buttonReports_BSV.Location = new Point(0, 320);
-            buttonReports_BSV.Name = "buttonReports_BSV";
-            buttonReports_BSV.Size = new Size(220, 50);
-            buttonReports_BSV.TabIndex = 5;
-            buttonReports_BSV.Text = "Статистика";
-            buttonReports_BSV.TextAlign = ContentAlignment.MiddleLeft;
-            buttonReports_BSV.UseVisualStyleBackColor = true;
             // 
             // buttonDashboard_BSV
             // 
@@ -212,6 +200,7 @@
             // panelTop_BSV
             // 
             panelTop_BSV.BackColor = Color.White;
+            panelTop_BSV.Controls.Add(buttonAdd_BSV);
             panelTop_BSV.Controls.Add(buttonSave_BSV);
             panelTop_BSV.Controls.Add(buttonOpen_BSV);
             panelTop_BSV.Controls.Add(labelPageTitle_BSV);
@@ -221,33 +210,62 @@
             panelTop_BSV.Size = new Size(762, 65);
             panelTop_BSV.TabIndex = 0;
             // 
-            // labelPageTitle_BSV
+            // buttonAdd_BSV
             // 
-            labelPageTitle_BSV.AutoSize = true;
-            labelPageTitle_BSV.Location = new Point(41, 23);
-            labelPageTitle_BSV.Name = "labelPageTitle_BSV";
-            labelPageTitle_BSV.Size = new Size(119, 20);
-            labelPageTitle_BSV.TabIndex = 0;
-            labelPageTitle_BSV.Text = "Главная панель";
-            // 
-            // buttonOpen_BSV
-            // 
-            buttonOpen_BSV.Location = new Point(346, 15);
-            buttonOpen_BSV.Name = "buttonOpen_BSV";
-            buttonOpen_BSV.Size = new Size(120, 29);
-            buttonOpen_BSV.TabIndex = 1;
-            buttonOpen_BSV.Text = "Открыть файл";
-            buttonOpen_BSV.UseVisualStyleBackColor = true;
-            buttonOpen_BSV.Click += this.buttonOpen_BSV_Click;
+            buttonAdd_BSV.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            buttonAdd_BSV.BackColor = SystemColors.ActiveCaption;
+            buttonAdd_BSV.FlatAppearance.BorderColor = Color.FromArgb(30, 43, 65);
+            buttonAdd_BSV.FlatAppearance.BorderSize = 2;
+            buttonAdd_BSV.FlatStyle = FlatStyle.Flat;
+            buttonAdd_BSV.Location = new Point(285, 10);
+            buttonAdd_BSV.Name = "buttonAdd_BSV";
+            buttonAdd_BSV.Size = new Size(151, 47);
+            buttonAdd_BSV.TabIndex = 3;
+            buttonAdd_BSV.Text = "Добавить";
+            buttonAdd_BSV.UseVisualStyleBackColor = false;
+            buttonAdd_BSV.Click += buttonAdd_BSV_Click;
             // 
             // buttonSave_BSV
             // 
-            buttonSave_BSV.Location = new Point(522, 26);
+            buttonSave_BSV.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            buttonSave_BSV.BackColor = SystemColors.ActiveCaption;
+            buttonSave_BSV.FlatAppearance.BorderColor = Color.FromArgb(30, 43, 65);
+            buttonSave_BSV.FlatAppearance.BorderSize = 2;
+            buttonSave_BSV.FlatStyle = FlatStyle.Flat;
+            buttonSave_BSV.Location = new Point(442, 10);
             buttonSave_BSV.Name = "buttonSave_BSV";
-            buttonSave_BSV.Size = new Size(120, 29);
+            buttonSave_BSV.Size = new Size(151, 47);
             buttonSave_BSV.TabIndex = 2;
             buttonSave_BSV.Text = "Сохранить файл";
-            buttonSave_BSV.UseVisualStyleBackColor = true;
+            buttonSave_BSV.UseVisualStyleBackColor = false;
+            buttonSave_BSV.Click += buttonSave_BSV_Click;
+            // 
+            // buttonOpen_BSV
+            // 
+            buttonOpen_BSV.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            buttonOpen_BSV.BackColor = SystemColors.ActiveCaption;
+            buttonOpen_BSV.FlatAppearance.BorderColor = Color.FromArgb(30, 43, 65);
+            buttonOpen_BSV.FlatAppearance.BorderSize = 2;
+            buttonOpen_BSV.FlatStyle = FlatStyle.Flat;
+            buttonOpen_BSV.Location = new Point(599, 10);
+            buttonOpen_BSV.Name = "buttonOpen_BSV";
+            buttonOpen_BSV.Size = new Size(151, 47);
+            buttonOpen_BSV.TabIndex = 1;
+            buttonOpen_BSV.Text = "Открыть файл";
+            buttonOpen_BSV.UseVisualStyleBackColor = false;
+            buttonOpen_BSV.Click += buttonOpen_BSV_Click;
+            // 
+            // labelPageTitle_BSV
+            // 
+            labelPageTitle_BSV.AutoSize = true;
+            labelPageTitle_BSV.BackColor = Color.White;
+            labelPageTitle_BSV.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelPageTitle_BSV.ForeColor = Color.FromArgb(30, 43, 65);
+            labelPageTitle_BSV.Location = new Point(6, 16);
+            labelPageTitle_BSV.Name = "labelPageTitle_BSV";
+            labelPageTitle_BSV.Size = new Size(159, 28);
+            labelPageTitle_BSV.TabIndex = 0;
+            labelPageTitle_BSV.Text = "Главная панель";
             // 
             // openFileDialog_BSV
             // 
@@ -261,10 +279,11 @@
             ClientSize = new Size(982, 603);
             Controls.Add(panelMain_BSV);
             Controls.Add(panelMenu_BSV);
-            MaximumSize = new Size(1000, 650);
+            MinimumSize = new Size(1000, 600);
             Name = "FormMain_BSV";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Управление сетью магазинов";
+            WindowState = FormWindowState.Maximized;
             panelMenu_BSV.ResumeLayout(false);
             panelMain_BSV.ResumeLayout(false);
             panelContent_BSV.ResumeLayout(false);
@@ -283,7 +302,6 @@
         private Button buttonOwners_BSV;
         private Button buttonStores_BSV;
         private Button buttonSuppliers_BSV;
-        private Button buttonReports_BSV;
         private Button buttonAbout_BSV;
         private Panel panelMain_BSV;
         private Panel panelTop_BSV;
@@ -295,5 +313,6 @@
         private Button buttonOpen_BSV;
         private OpenFileDialog openFileDialog_BSV;
         private SaveFileDialog saveFileDialog_BSV;
+        private Button buttonAdd_BSV;
     }
 }
